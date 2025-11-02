@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>2kole UG - Service Provider Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; }
+        .hero {
+            background: linear-gradient(45deg, green, purple, orange);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        form { max-width: 800px; margin: 20px auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+        input, select, textarea { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        button { padding: 10px 20px; background: purple; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: darkorange; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>2kole UG</h1>
+    <p>Hire trusted experts for your home services</p>
+</div>
+
+<form method="POST">
+    <label>Category</label>
+    <select id="category" name="category" onchange="updateSubcategories()" required>
+        <option value="">Select Category</option>
+        <option value="Home Study and Coaching">Home Study and Coaching</option>
+        <option value="Home Welfare and Maintenance">Home Welfare and Maintenance</option>
+        <option value="Home Salon Services">Home Salon Services</option>
+        <option value="Home Foods and Nutrition">Home Foods and Nutrition</option>
+        <option value="Sports Trainers">Sports Trainers</option>
+        <option value="Physical Trainers">Physical Trainers</option>
+        <option value="Music, Dance and Drama">Music, Dance and Drama</option>
+        <option value="Fashion and Design">Fashion and Design</option>
+        <option value="Home Counselling, Nursing and Care">Home Counselling, Nursing and Care</option>
+        <option value="Personal ICT Trainers">Personal ICT Trainers</option>
+        <option value="Events Planning and Management">Events Planning and Management</option>
+        <option value="Photography and Videography">Photography and Videography</option>
+    </select>
+
+    <label>Subcategory</label>
+    <select id="subcategory" name="subcategory" required>
+        <option value="">Select Subcategory</option>
+    </select>
+
+    <label>Name</label>
+    <input type="text" name="name" required>
+
+    <label>Contact</label>
+    <input type="text" name="contact" required>
+
+    <label>Gender</label>
+    <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+    </select>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Location</label>
+    <input type="text" name="location">
+
+    <label>National ID</label>
+    <input type="text" name="national_id">
+
+    <label>Qualification</label>
+    <input type="text" name="qualification">
+
+    <label>Starting Price</label>
+    <input type="text" name="starting_price">
+
+    <label>Area of Operation</label>
+    <input type="text" name="area_of_operation">
+
+    <label>Commission</label>
+    <input type="text" name="commission">
+
+    <label>Working Days</label>
+    <input type="text" name="working_days">
+
+    <label>Time Range</label>
+    <input type="text" name="time_range">
+
+    <label>Customer Complaints</label>
+    <textarea name="customer_complaints"></textarea>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+const subcategories = {
+    "Home Study and Coaching": ["Quranic Study", "Nursery Coaching", "Primary Coaching", "O Level Coaching", "A Level Coaching", "Language Lessons"],
+    "Home Welfare and Maintenance": ["Laundry Work", "Car Washing", "Full House Cleaning", "Fumigation", "Plumbing Services"],
+    "Home Salon Services": ["Men Hair Cuts", "Female Hair Cuts", "Manicure and Pedicure", "Makeup"],
+    "Home Foods and Nutrition": ["Hired Chef, Local Cuisine", "Hired Chef, Arabic Cuisine", "Hired Chef, Turkish Cuisine", "Hired Chef, Chinese Cuisine", "Hired Chef, Italian Cuisine", "Cooking Lessons", "Home Baking Services Lessons"],
+    "Sports Trainers": ["Chess Trainer", "Boxing and Martial Arts", "Swimming Training", "Volleyball", "Gymnastics", "Scrabble", "Backgammon"],
+    "Physical Trainers": ["Yoga Trainer", "Mobile Gym", "Spa and Massage", "Weight Management Specialist"],
+    "Music, Dance and Drama": ["Ballet Dancer", "Ballroom Dance Training", "Salsa Dance Training", "Afro Beat Dancing Training", "String Instruments Training", "Local Instruments", "Keyboard Lessons", "Dancing and Instrumentalists"],
+    "Fashion and Design": ["Baganda Cultural Fashion Design", "Cultural Wear Fashions", "Arabic Fashion Design", "Western Wear Fashions", "Karimojong Wear Fashion", "Muslim Wear Fashions"],
+    "Home Counselling, Nursing and Care": ["Marriage Counselling", "Sex Therapist", "Addiction Therapy", "Rehabilitation Counsellor"],
+    "Personal ICT Trainers": ["Web Design Training", "Graphics Design Training", "Video Editing and Training", "Programming Training", "Digital Marketing"],
+    "Events Planning and Management": ["Wedding Planning", "Birthday Parties", "Corporate Events", "Cultural Ceremonies", "Catering Services", "Event Designing"],
+    "Photography and Videography": ["Wedding Photography", "Event Photography", "Portrait Photography", "Product Photography", "Video Production", "Drone Photography"]
+};
+
+function updateSubcategories() {
+    const cat = document.getElementById("category").value;
+    const subcat = document.getElementById("subcategory");
+    subcat.innerHTML = "";
+    if (subcategories[cat]) {
+        subcategories[cat].forEach(item => {
+            let option = document.createElement("option");
+            option.value = item;
+            option.text = item;
+            subcat.add(option);
+        });
+    }
+}
+</script>
+
+</body>
+</html>
